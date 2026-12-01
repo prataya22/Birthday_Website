@@ -6,11 +6,7 @@ import Timeline from "./Timeline";
 
 function Sticker({ children, className = "", label }) {
   return (
-    <span
-      className={`sticker ${className}`}
-      role="img"
-      aria-label={label}
-    >
+    <span className={`sticker ${className}`} role="img" aria-label={label}>
       {children}
     </span>
   );
@@ -91,6 +87,8 @@ export default function App() {
     setShowCakePrompt(false);
     setShowSkipConfirm(false);
     setShowSkipConfirm2(false);
+    setShowSkipTransition(false);
+    navigateTo("timeline");
   };
 
   if (currentView === "surprises") {
@@ -119,61 +117,38 @@ export default function App() {
     <main id="top" className="invitation-page">
       <section className="hero-section">
         <div className="hero-content">
-          <Sticker
-            className="sticker-sparkle"
-            label="sparkle sticker"
-          >
+          <Sticker className="sticker-sparkle" label="sparkle sticker">
             ✨
           </Sticker>
 
-          <Sticker
-            className="sticker-bow"
-            label="bow sticker"
-          >
+          <Sticker className="sticker-bow" label="bow sticker">
             🎀
           </Sticker>
 
-          <Sticker
-            className="sticker-star"
-            label="star sticker"
-          >
+          <Sticker className="sticker-star" label="star sticker">
             ⭐
           </Sticker>
 
-          <Sticker
-            className="sticker-balloon"
-            label="balloon sticker"
-          >
+          <Sticker className="sticker-balloon" label="balloon sticker">
             🎈
           </Sticker>
 
-          <Sticker
-            className="sticker-flower"
-            label="flower sticker"
-          >
+          <Sticker className="sticker-flower" label="flower sticker">
             🌸
           </Sticker>
 
-          <Sticker
-            className="sticker-champagne"
-            label="champagne sticker"
-          >
+          <Sticker className="sticker-champagne" label="champagne sticker">
             🥂
           </Sticker>
 
           <div className="hero-heading">
-
-            <p className="intro-text">
-              Cheers to another trip around the sun.
-            </p>
+            <p className="intro-text">Cheers to another trip around the sun.</p>
 
             <h1>
               HELLO, <em>20.</em>
             </h1>
 
-            <p className="birthday-text">
-              Happy Birthday, Prataya. 🎂
-            </p>
+            <p className="birthday-text">Happy Birthday, Prataya. 🎂</p>
 
             {!showCakePrompt ? (
               <button
@@ -186,7 +161,10 @@ export default function App() {
             ) : (
               <div
                 className="cake-prompt-container"
-                style={{ marginTop: "48px", animation: "riseIn 0.8s ease both" }}
+                style={{
+                  marginTop: "48px",
+                  animation: "riseIn 0.8s ease both",
+                }}
               >
                 <p
                   style={{
@@ -195,12 +173,20 @@ export default function App() {
                     color: "var(--pink)",
                     marginBottom: "24px",
                     fontStyle: "italic",
-                    marginTop: 0
+                    marginTop: 0,
                   }}
                 >
                   Wanna cut the cake?
                 </p>
-                <div style={{ display: "flex", gap: "16px", justifyContent: "center", flexWrap: "wrap", alignItems: "center" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    gap: "16px",
+                    justifyContent: "center",
+                    flexWrap: "wrap",
+                    alignItems: "center",
+                  }}
+                >
                   <button
                     className="celebrate-button"
                     style={{ marginTop: 0 }}
@@ -231,10 +217,12 @@ export default function App() {
           role="dialog"
           aria-modal="true"
         >
-          <div className="skip-modal" onClick={e => e.stopPropagation()}>
+          <div className="skip-modal" onClick={(e) => e.stopPropagation()}>
             <p className="skip-emoji">🥺</p>
             <h2 className="skip-title">Are you sure?</h2>
-            <p className="skip-body">wait... you're really skipping the cake?</p>
+            <p className="skip-body">
+              wait... you're really skipping the cake?
+            </p>
             <div className="skip-actions">
               <button
                 className="celebrate-button"
@@ -246,7 +234,10 @@ export default function App() {
               </button>
               <button
                 className="skip-confirm-btn"
-                onClick={() => { setShowSkipConfirm(false); setShowSkipConfirm2(true); }}
+                onClick={() => {
+                  setShowSkipConfirm(false);
+                  setShowSkipConfirm2(true);
+                }}
                 type="button"
               >
                 Yes, skip it
@@ -263,22 +254,31 @@ export default function App() {
           role="dialog"
           aria-modal="true"
         >
-          <div className="skip-modal" onClick={e => e.stopPropagation()}>
+          <div className="skip-modal" onClick={(e) => e.stopPropagation()}>
             <p className="skip-emoji">😱</p>
             <h2 className="skip-title">Last chance!</h2>
-            <p className="skip-body">you&rsquo;re gonna miss out on something <em>crazy</em>. trust me on this one.</p>
+            <p className="skip-body">
+              you&rsquo;re gonna miss out on something <em>crazy</em>. trust me
+              on this one.
+            </p>
             <div className="skip-actions">
               <button
                 className="celebrate-button"
                 style={{ marginTop: 0, fontSize: "10px" }}
-                onClick={() => { setShowSkipConfirm2(false); goToCelebration(); }}
+                onClick={() => {
+                  setShowSkipConfirm2(false);
+                  goToCelebration();
+                }}
                 type="button"
               >
                 ✦ OKAY FINE, LET&rsquo;S GO ✦
               </button>
               <button
                 className="skip-confirm-btn"
-                onClick={() => { setShowSkipConfirm2(false); setShowSkipTransition(true); }}
+                onClick={() => {
+                  setShowSkipConfirm2(false);
+                  setShowSkipTransition(true);
+                }}
                 type="button"
               >
                 No really, skip it
@@ -290,11 +290,7 @@ export default function App() {
 
       {/* Skip → Surprises transition modal */}
       {showSkipTransition && (
-        <div
-          className="skip-backdrop"
-          role="dialog"
-          aria-modal="true"
-        >
+        <div className="skip-backdrop" role="dialog" aria-modal="true">
           <div className="skip-modal skip-transition-modal">
             <p className="skip-emoji">🎁</p>
             <h2 className="skip-title">Ok then!</h2>
@@ -304,7 +300,7 @@ export default function App() {
             <button
               className="celebrate-button"
               style={{ marginTop: 0, fontSize: "11px", animation: "none" }}
-              onClick={() => { setShowSkipTransition(false); navigateTo("timeline"); }}
+              onClick={skipCelebration}
               type="button"
             >
               ✦ Let's go ✦
